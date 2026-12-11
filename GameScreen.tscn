@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cjhf2h4xqgstw" path="res://assets/olive_tex.png" id="8_pxugv"]
 [ext_resource type="Texture2D" uid="uid://dgysv4army5p2" path="res://assets/pepper_tex.png" id="9_sky72"]
 
-[node name="Control" type="Control" unique_id=1139962000]
+[node name="GameScreen" type="Control" unique_id=1139962000]
 layout_mode = 3
 anchor_right = 1.0
 anchor_bottom = 0.994
@@ -31,10 +31,10 @@ texture = ExtResource("2_ee4bf")
 [node name="PizzaCrust" type="ColorRect" parent="." unique_id=1231084738]
 clip_children = 2
 layout_mode = 0
-offset_left = 92.0
-offset_top = 160.0
-offset_right = 390.0
-offset_bottom = 299.0
+offset_left = 60.0
+offset_top = 178.0
+offset_right = 415.0
+offset_bottom = 360.0
 mouse_filter = 1
 color = Color(1, 0.8, 0.5568628, 1)
 script = ExtResource("2_62e2m")
@@ -48,17 +48,28 @@ current_tool = 1
 
 [node name="OrderLabel" type="Label" parent="CanvasLayer" unique_id=843456971]
 unique_name_in_owner = true
-offset_left = 81.0
-offset_top = 52.0
-offset_right = 376.0
-offset_bottom = 80.0
-text = "Order: "
+offset_left = 101.0
+offset_top = 37.0
+offset_right = 195.0
+offset_bottom = 155.0
+text = "Order: 
+
+
+"
+
+[node name="Feedback" type="Label" parent="CanvasLayer" unique_id=1584681416]
+unique_name_in_owner = true
+offset_left = 256.0
+offset_top = 37.0
+offset_right = 350.0
+offset_bottom = 155.0
+text = "Feedback:"
 
 [node name="ServeButton" type="Button" parent="CanvasLayer" unique_id=1220970813]
-offset_left = 202.0
-offset_top = 362.0
-offset_right = 291.0
-offset_bottom = 404.0
+offset_left = 194.0
+offset_top = 383.0
+offset_right = 283.0
+offset_bottom = 425.0
 text = "Serve"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1341465356 node_paths=PackedStringArray("pizza")]

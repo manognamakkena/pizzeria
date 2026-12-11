@@ -1,6 +1,6 @@
 extends Control
 
-var all_toppings = ["pepperoni","mushrooms","olives","peppers"]
+var all_toppings = ["sauce", "cheese", "pepperoni","mushrooms","olives","peppers"]
 var has_pepperoni = false
 var has_sauce = false
 var has_cheese = false
@@ -25,7 +25,7 @@ func pick_new_order():
 	for item in dupe.slice(0,amount):
 		target_order.append(item)
 	
-	%OrderLabel.text = "Order: " + ",".join(target_order)
+	%OrderLabel.text = "Order: \n" + ",\n".join(target_order)
 	 
 func add_topping(topping: String) -> void:
 	current_pizza.append(topping)
@@ -50,7 +50,8 @@ func _on_pepper_button_pressed() -> void:
 	add_topping("peppers")
 
 func _on_serve_button_pressed() -> void:
-	print(check_order(target_order, current_pizza))
+	var is_complete = check_order(target_order, current_pizza)
+	end_screen(is_complete)
 
 func update_visual(topping: String)-> void:
 	match topping:
@@ -70,11 +71,6 @@ func reset() -> void:
 	has_peppers = false
 
 func check_order(target: Array, current:Array) -> bool:
-	var sorted_target:= target.duplicate()
-	var sorted_current:= current.duplicate()
-	sorted_target.sort()
-	sorted_current.sort()
-	
 	var missing = []
 	for item in target:
 		if item not in current:
@@ -85,12 +81,16 @@ func check_order(target: Array, current:Array) -> bool:
 		if item not in target:
 			extra.append(item)
 	
-	var _feedback = ""
+	if missing.is_empty():
+		return true
+
+	var messages = []
 	if not missing.is_empty():
-		%OrderLabel.text += "Missing: "+ ", ".join(missing)
-	else:
-		return false
+		messages.append("Missing: "+", ".join(missing))
 	
-	%OrderLabel.text = _feedback
-	return true
-	
+	%Feedback.text = " | ".join(messages)
+	return false
+
+func end_screen(order_complete):
+	if order_complete:
+		get_tree().change_scene_to_file("res://EndScreen.tscn")
