@@ -50,7 +50,7 @@ func _on_pepper_button_pressed() -> void:
 	add_topping("peppers")
 
 func _on_serve_button_pressed() -> void:
-	check_order(target_order, current_pizza)
+	print(check_order(target_order, current_pizza))
 
 func update_visual(topping: String)-> void:
 	match topping:
@@ -87,7 +87,7 @@ func check_order(target: Array, current:Array) -> bool:
 	
 	var _feedback = ""
 	if not missing.is_empty():
-		_feedback+="Missing: "+ ", ".join(missing)
+		%OrderLabel.text += "Missing: "+ ", ".join(missing)
 	else:
 		return false
 	

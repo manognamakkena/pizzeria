@@ -4,9 +4,11 @@
 [ext_resource type="Script" uid="uid://c6rw5yexnuu28" path="res://pizza_crust.gd" id="2_62e2m"]
 [ext_resource type="Texture2D" uid="uid://c04daamlcp1d" path="res://assets/bg.png" id="2_ee4bf"]
 [ext_resource type="Script" uid="uid://segv453614ie" path="res://h_box_container.gd" id="3_qtu10"]
-[ext_resource type="Texture2D" uid="uid://bsyfast5jn6nq" path="res://icon.svg" id="5_iy58a"]
-[ext_resource type="Texture2D" uid="uid://l4tgmtbn1crc" path="res://assets/boongi3.jpg" id="6_iy58a"]
-[ext_resource type="Texture2D" uid="uid://g5wwkqdgro2i" path="res://assets/boongi6.jpg" id="7_6a6wx"]
+[ext_resource type="Texture2D" uid="uid://c4jcgmf313kbs" path="res://assets/cheese_tex.png" id="5_6a6wx"]
+[ext_resource type="Texture2D" uid="uid://b6sora4q67uih" path="res://assets/pepperoni_tex.png" id="6_sky72"]
+[ext_resource type="Texture2D" uid="uid://ddlq55kyw58ov" path="res://assets/mushroom_tex.png" id="7_0ytqx"]
+[ext_resource type="Texture2D" uid="uid://cjhf2h4xqgstw" path="res://assets/olive_tex.png" id="8_pxugv"]
+[ext_resource type="Texture2D" uid="uid://dgysv4army5p2" path="res://assets/pepper_tex.png" id="9_sky72"]
 
 [node name="Control" type="Control" unique_id=1139962000]
 layout_mode = 3
@@ -29,10 +31,10 @@ texture = ExtResource("2_ee4bf")
 [node name="PizzaCrust" type="ColorRect" parent="." unique_id=1231084738]
 clip_children = 2
 layout_mode = 0
-offset_left = 133.0
-offset_top = 118.0
-offset_right = 339.0
-offset_bottom = 324.0
+offset_left = 92.0
+offset_top = 160.0
+offset_right = 390.0
+offset_bottom = 299.0
 mouse_filter = 1
 color = Color(1, 0.8, 0.5568628, 1)
 script = ExtResource("2_62e2m")
@@ -66,9 +68,11 @@ offset_right = 537.0
 offset_bottom = 606.0
 script = ExtResource("3_qtu10")
 pizza = NodePath("../../PizzaCrust")
-cheese_tex = ExtResource("5_iy58a")
-pepperoni_tex = ExtResource("6_iy58a")
-mushroom_tex = ExtResource("7_6a6wx")
+cheese_tex = ExtResource("5_6a6wx")
+pepperoni_tex = ExtResource("6_sky72")
+mushroom_tex = ExtResource("7_0ytqx")
+olive_tex = ExtResource("8_pxugv")
+pepper_tex = ExtResource("9_sky72")
 
 [node name="SauceButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=661008909]
 layout_mode = 2
