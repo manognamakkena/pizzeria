@@ -11,7 +11,7 @@ enum ToolMode{SAUCE, TOPPING}
 
 #topping
 @export var topping_texture: Texture2D
-@export var topping_drag_spacing: float = 30.0
+@export var topping_drag_spacing: float = 80.0
 @export var random_rotation: bool = true
 
 @onready var sauce_layer: Node2D=$SauceLayer

@@ -93,4 +93,5 @@ func check_order(target: Array, current:Array) -> bool:
 
 func end_screen(order_complete):
 	if order_complete:
+		PizzaState.last_pizza = current_pizza.duplicate()
 		get_tree().change_scene_to_file("res://EndScreen.tscn")

@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://bp3ip8g15s27w"]
 
-[ext_resource type="Script" uid="uid://d1jltj0dmc2uk" path="res://control.gd" id="1_g5sn3"]
+[ext_resource type="Script" uid="uid://dwiwh0aekjt4i" path="res://end_screen.gd" id="1_8dv01"]
 [ext_resource type="Texture2D" uid="uid://c04daamlcp1d" path="res://assets/bg.png" id="2_35nnx"]
-[ext_resource type="Script" uid="uid://c6rw5yexnuu28" path="res://pizza_crust.gd" id="3_j08qy"]
+[ext_resource type="Texture2D" uid="uid://c4jcgmf313kbs" path="res://assets/cheese_tex.png" id="5_y6alj"]
+[ext_resource type="Texture2D" uid="uid://b6sora4q67uih" path="res://assets/pepperoni_tex.png" id="6_dmfwn"]
+[ext_resource type="Texture2D" uid="uid://ddlq55kyw58ov" path="res://assets/mushroom_tex.png" id="7_inuj4"]
+[ext_resource type="Texture2D" uid="uid://cjhf2h4xqgstw" path="res://assets/olive_tex.png" id="8_3okm5"]
+[ext_resource type="Texture2D" uid="uid://dgysv4army5p2" path="res://assets/pepper_tex.png" id="9_xhcbp"]
 
-[node name="GameScreen" type="Control" unique_id=1139962000]
+[node name="EndScreen" type="Control" unique_id=1139962000]
 layout_mode = 3
 anchor_right = 1.0
 anchor_bottom = 0.994
@@ -13,10 +17,10 @@ offset_bottom = -0.11199951
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_g5sn3")
+script = ExtResource("1_8dv01")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=242346923]
-layout_mode = 0
+layout_mode = 1
 offset_right = 476.0
 offset_bottom = 652.0
 mouse_filter = 2
@@ -24,29 +28,61 @@ texture = ExtResource("2_35nnx")
 
 [node name="PizzaCrust" type="ColorRect" parent="." unique_id=1231084738]
 clip_children = 2
-layout_mode = 0
+layout_mode = 1
 offset_left = 60.0
 offset_top = 178.0
 offset_right = 415.0
 offset_bottom = 360.0
 mouse_filter = 1
 color = Color(1, 0.8, 0.5568628, 1)
-script = ExtResource("3_j08qy")
-current_tool = 1
 
-[node name="SauceLayer" type="Node2D" parent="PizzaCrust" unique_id=596697920]
-
-[node name="ToppingsLayer" type="Node2D" parent="PizzaCrust" unique_id=302799304]
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2053605404]
-
-[node name="OrderLabel" type="Label" parent="CanvasLayer" unique_id=843456971]
+[node name="SauceVisual" type="TextureRect" parent="PizzaCrust" unique_id=1863163518]
 unique_name_in_owner = true
-offset_left = 179.0
-offset_top = 39.0
-offset_right = 273.0
-offset_bottom = 157.0
-text = "Order: 
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.99200004
+anchor_bottom = 1.0
+offset_right = 2.8399963
 
+[node name="CheeseVisual" type="TextureRect" parent="PizzaCrust" unique_id=187596887]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("5_y6alj")
 
-"
+[node name="PepperoniVisual" type="TextureRect" parent="PizzaCrust" unique_id=254422765]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("6_dmfwn")
+
+[node name="OlivesVisual" type="TextureRect" parent="PizzaCrust" unique_id=815576794]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("8_3okm5")
+
+[node name="PeppersVisual" type="TextureRect" parent="PizzaCrust" unique_id=701623583]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.0
+texture = ExtResource("9_xhcbp")
+
+[node name="MushroomsVisual" type="TextureRect" parent="PizzaCrust" unique_id=1104040399]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.99500006
+offset_right = 1.0
+offset_bottom = -0.0900116
+texture = ExtResource("7_inuj4")
