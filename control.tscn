@@ -2,41 +2,39 @@
 
 [ext_resource type="Script" uid="uid://d1jltj0dmc2uk" path="res://control.gd" id="1_0fbet"]
 [ext_resource type="Script" uid="uid://c6rw5yexnuu28" path="res://pizza_crust.gd" id="2_62e2m"]
+[ext_resource type="Texture2D" uid="uid://c04daamlcp1d" path="res://assets/bg.png" id="2_ee4bf"]
 [ext_resource type="Script" uid="uid://segv453614ie" path="res://h_box_container.gd" id="3_qtu10"]
 
 [node name="Control" type="Control" unique_id=1139962000]
 layout_mode = 3
-anchor_right = 0.41000003
+anchor_right = 1.0
 anchor_bottom = 0.994
-offset_right = -0.32003784
+offset_right = 1.0
 offset_bottom = -0.11199951
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0fbet")
 
-[node name="BG" type="ColorRect" parent="." unique_id=1458185926]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=242346923]
 layout_mode = 0
-offset_left = 8.0
-offset_top = -73.0
-offset_right = 482.0
-offset_bottom = 574.0
-color = Color(0.26729754, 0.17335683, 0.15455079, 1)
+offset_right = 476.0
+offset_bottom = 652.0
+texture = ExtResource("2_ee4bf")
 
 [node name="OrderLabel" type="Label" parent="." unique_id=843456971]
 layout_mode = 0
-offset_left = 154.0
-offset_top = 22.0
-offset_right = 323.0
-offset_bottom = 71.0
-text = "Order: 
-Add Pepperoni"
+offset_left = 81.0
+offset_top = 52.0
+offset_right = 376.0
+offset_bottom = 80.0
+text = "Order: "
 
 [node name="PizzaCrust" type="ColorRect" parent="." unique_id=1231084738]
 clip_children = 2
 layout_mode = 0
-offset_left = 143.0
+offset_left = 133.0
 offset_top = 118.0
-offset_right = 349.0
+offset_right = 339.0
 offset_bottom = 324.0
 color = Color(1, 0.8, 0.5568628, 1)
 script = ExtResource("2_62e2m")
@@ -55,30 +53,43 @@ offset_bottom = 404.0
 text = "Serve"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1341465356 node_paths=PackedStringArray("pizza")]
-offset_left = 87.0
-offset_top = 455.0
-offset_right = 398.0
-offset_bottom = 556.0
+offset_left = 32.0
+offset_top = 481.0
+offset_right = 537.0
+offset_bottom = 606.0
 script = ExtResource("3_qtu10")
 pizza = NodePath("../../PizzaCrust")
-
-[node name="PepperoniButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=484003295]
-layout_mode = 2
-text = "Pepperoni"
 
 [node name="SauceButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=661008909]
 layout_mode = 2
 text = "Sauce"
-
-[node name="MushroomButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=997272985]
-layout_mode = 2
-text = "Mushroom"
 
 [node name="CheeseButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=26545881]
 layout_mode = 2
 text = "Cheese
 "
 
+[node name="PepperoniButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=484003295]
+layout_mode = 2
+text = "Pepperoni"
+
+[node name="MushroomButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=997272985]
+layout_mode = 2
+text = "Mushroom"
+
+[node name="OliveButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=2056648638]
+layout_mode = 2
+text = "Olive"
+
+[node name="PepperButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1447438122]
+layout_mode = 2
+text = "Pepper"
+
 [connection signal="pressed" from="CanvasLayer/ServeButton" to="." method="_on_serve_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/SauceButton" to="." method="_on_sauce_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/CheeseButton" to="." method="_on_cheese_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/PepperoniButton" to="." method="_on_pepperoni_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/PepperoniButton" to="PizzaCrust" method="_on_pepperoni_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/MushroomButton" to="." method="_on_mushroom_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/OliveButton" to="." method="_on_olive_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/PepperButton" to="." method="_on_pepper_button_pressed"]

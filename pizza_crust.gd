@@ -64,7 +64,7 @@ func _spawn_topping(local_pos: Vector2) -> void:
 	topping.position = local_pos
 	if random_rotation:
 		topping.rotation = randf() * TAU
-		toppings_layer.add_child(topping)
+	toppings_layer.add_child(topping)
 	
 func select_sauce(new_color: Color=sauce_color) -> void:
 	current_tool = ToolMode.SAUCE
