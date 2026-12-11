@@ -108,4 +108,3 @@ func capture_pizza_area():
 		return
 	var cropped: Image = full_img.get_region(rect)
 	PizzaState.last_pizza_texture = ImageTexture.create_from_image(cropped)
-		

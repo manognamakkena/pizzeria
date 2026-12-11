@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Pizzeria"
-run/main_scene="uid://c5upfsf62ndjs"
+run/main_scene="uid://bluphhd3itfwt"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
