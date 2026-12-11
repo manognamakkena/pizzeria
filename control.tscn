@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1jltj0dmc2uk" path="res://control.gd" id="1_0fbet"]
 [ext_resource type="Script" uid="uid://c6rw5yexnuu28" path="res://pizza_crust.gd" id="2_62e2m"]
+[ext_resource type="Script" uid="uid://segv453614ie" path="res://h_box_container.gd" id="3_qtu10"]
 
 [node name="Control" type="Control" unique_id=1139962000]
 layout_mode = 3
@@ -15,69 +16,69 @@ script = ExtResource("1_0fbet")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1458185926]
 layout_mode = 0
-offset_right = 474.0
-offset_bottom = 647.0
+offset_left = 8.0
+offset_top = -73.0
+offset_right = 482.0
+offset_bottom = 574.0
 color = Color(0.26729754, 0.17335683, 0.15455079, 1)
 
 [node name="OrderLabel" type="Label" parent="." unique_id=843456971]
 layout_mode = 0
 offset_left = 154.0
-offset_top = 79.0
+offset_top = 22.0
 offset_right = 323.0
-offset_bottom = 128.0
+offset_bottom = 71.0
 text = "Order: 
 Add Pepperoni"
 
 [node name="PizzaCrust" type="ColorRect" parent="." unique_id=1231084738]
+clip_children = 2
 layout_mode = 0
-offset_left = 133.0
-offset_top = 189.0
-offset_right = 339.0
-offset_bottom = 395.0
+offset_left = 143.0
+offset_top = 118.0
+offset_right = 349.0
+offset_bottom = 324.0
 color = Color(1, 0.8, 0.5568628, 1)
 script = ExtResource("2_62e2m")
 
-[node name="PepperoniButton" type="Button" parent="." unique_id=484003295]
-layout_mode = 0
-offset_left = 235.0
-offset_top = 500.0
-offset_right = 323.0
-offset_bottom = 536.0
-text = "Pepperoni"
+[node name="SauceLayer" type="Node2D" parent="PizzaCrust" unique_id=596697920]
 
-[node name="ServeButton" type="Button" parent="." unique_id=1220970813]
-layout_mode = 0
-offset_left = 211.0
-offset_top = 437.0
-offset_right = 262.0
-offset_bottom = 468.0
+[node name="ToppingsLayer" type="Node2D" parent="PizzaCrust" unique_id=302799304]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2053605404]
+
+[node name="ServeButton" type="Button" parent="CanvasLayer" unique_id=1220970813]
+offset_left = 202.0
+offset_top = 362.0
+offset_right = 291.0
+offset_bottom = 404.0
 text = "Serve"
 
-[node name="SauceButton" type="Button" parent="." unique_id=661008909]
-layout_mode = 0
-offset_left = 65.0
-offset_top = 505.0
-offset_right = 119.0
-offset_bottom = 536.0
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1341465356 node_paths=PackedStringArray("pizza")]
+offset_left = 87.0
+offset_top = 455.0
+offset_right = 398.0
+offset_bottom = 556.0
+script = ExtResource("3_qtu10")
+pizza = NodePath("../../PizzaCrust")
+
+[node name="PepperoniButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=484003295]
+layout_mode = 2
+text = "Pepperoni"
+
+[node name="SauceButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=661008909]
+layout_mode = 2
 text = "Sauce"
 
-[node name="MushroomButton" type="Button" parent="." unique_id=997272985]
-layout_mode = 0
-offset_left = 341.0
-offset_top = 502.0
-offset_right = 434.0
-offset_bottom = 533.0
+[node name="MushroomButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=997272985]
+layout_mode = 2
 text = "Mushroom"
 
-[node name="CheeseButton" type="Button" parent="." unique_id=26545881]
-layout_mode = 0
-offset_left = 147.0
-offset_top = 504.0
-offset_right = 211.0
-offset_bottom = 535.0
+[node name="CheeseButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=26545881]
+layout_mode = 2
 text = "Cheese
 "
 
-[connection signal="pressed" from="PepperoniButton" to="." method="_on_pepperoni_button_pressed"]
-[connection signal="pressed" from="PepperoniButton" to="PizzaCrust" method="_on_pepperoni_button_pressed"]
-[connection signal="pressed" from="ServeButton" to="." method="_on_serve_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ServeButton" to="." method="_on_serve_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/PepperoniButton" to="." method="_on_pepperoni_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/PepperoniButton" to="PizzaCrust" method="_on_pepperoni_button_pressed"]

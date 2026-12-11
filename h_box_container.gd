@@ -1,0 +1,15 @@
+extends HBoxContainer
+
+@export var pizza: ColorRect
+@export var cheese_tex: Texture2D
+@export var pepperoni_tex: Texture2D
+@export var mushroom_tex: Texture2D
+
+func _ready() -> void:
+	$SauceButton.pressed.connect(func(): pizza.select_sauce(Color(0.588, 0.079, 0.026, 1.0)))
+	$CheeseButton.pressed.connect(func(): pizza.select_topping(cheese_tex))
+	$PepperoniButton.pressed.connect(func(): pizza.select_topping(pepperoni_tex))
+	$MushroomButton.pressed.connect(func(): pizza.select_topping(mushroom_tex))
+
+func _process(delta: float) -> void:
+	pass

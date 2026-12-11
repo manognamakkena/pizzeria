@@ -18,15 +18,17 @@ func pick_new_order():
 	var amount = randi_range(1,3)
 	target_order = dupe.slice(0,amount)
 	
-	$OrderLabel.text = "Default: Sauce and Cheese" + "Order: " + ".join(target_order)" 
+	$OrderLabel.text = "Order: " + ",".join(target_order)
+	 
 func _on_pepperoni_button_pressed() -> void:
 	has_pepperoni=true
 	$PizzaCrust.show_pepperoni=true
 	$PizzaCrust.queue_redraw()
 	$OrderLabel.text = "Added Pepperoni. Now Serve!"
 
+
 func _on_serve_button_pressed() -> void:
-	if has_pepperoni==true:
-		$OrderLabel.text="10/10 yummmm"
-	else:
-		$OrderLabel.text="where is my pepperoni"
+	check_order(target_order, current_pizza)
+	
+func check_order(target, order):
+	pass
