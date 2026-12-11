@@ -93,5 +93,19 @@ func check_order(target: Array, current:Array) -> bool:
 
 func end_screen(order_complete):
 	if order_complete:
-		PizzaState.last_pizza = current_pizza.duplicate()
+		await capture_pizza_area()
 		get_tree().change_scene_to_file("res://EndScreen.tscn")
+
+@onready var pizza_crust: ColorRect = %PizzaCrust
+func capture_pizza_area():
+	await RenderingServer.frame_post_draw
+	var full_img: Image = get_viewport().get_texture().get_image()
+	var rect: Rect2i = Rect2i(pizza_crust.get_global_rect())
+	var img_rect = Rect2i(Vector2i.ZERO, full_img.get_size())
+	rect = rect.intersection(img_rect)
+	if rect.size.x<=0 or rect.size.y<=0:
+		PizzaState.last_pizza_texture = null
+		return
+	var cropped: Image = full_img.get_region(rect)
+	PizzaState.last_pizza_texture = ImageTexture.create_from_image(cropped)
+		

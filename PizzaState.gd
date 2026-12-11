@@ -1,3 +1,3 @@
 extends Node
 
-var last_pizza: Array = []
+var last_pizza_texture: ImageTexture = null

@@ -21,7 +21,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_0fbet")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=242346923]
+[node name="BG" type="TextureRect" parent="." unique_id=242346923]
 layout_mode = 0
 offset_right = 476.0
 offset_bottom = 652.0
@@ -29,10 +29,11 @@ mouse_filter = 2
 texture = ExtResource("2_ee4bf")
 
 [node name="PizzaCrust" type="ColorRect" parent="." unique_id=1231084738]
+unique_name_in_owner = true
 clip_children = 2
 layout_mode = 0
 offset_left = 60.0
-offset_top = 178.0
+offset_top = 169.0
 offset_right = 415.0
 offset_bottom = 360.0
 mouse_filter = 1
@@ -110,6 +111,7 @@ text = "Olive"
 layout_mode = 2
 text = "Pepper"
 
+[connection signal="gui_input" from="PizzaCrust" to="." method="_on_pizza_crust_gui_input"]
 [connection signal="pressed" from="CanvasLayer/ServeButton" to="." method="_on_serve_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/SauceButton" to="." method="_on_sauce_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/CheeseButton" to="." method="_on_cheese_button_pressed"]
