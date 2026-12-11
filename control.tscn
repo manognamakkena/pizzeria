@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://c6rw5yexnuu28" path="res://pizza_crust.gd" id="2_62e2m"]
 [ext_resource type="Texture2D" uid="uid://c04daamlcp1d" path="res://assets/bg.png" id="2_ee4bf"]
 [ext_resource type="Script" uid="uid://segv453614ie" path="res://h_box_container.gd" id="3_qtu10"]
+[ext_resource type="Texture2D" uid="uid://bsyfast5jn6nq" path="res://icon.svg" id="5_iy58a"]
+[ext_resource type="Texture2D" uid="uid://l4tgmtbn1crc" path="res://assets/boongi3.jpg" id="6_iy58a"]
+[ext_resource type="Texture2D" uid="uid://g5wwkqdgro2i" path="res://assets/boongi6.jpg" id="7_6a6wx"]
 
 [node name="Control" type="Control" unique_id=1139962000]
 layout_mode = 3
@@ -13,21 +16,15 @@ offset_right = 1.0
 offset_bottom = -0.11199951
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_0fbet")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=242346923]
 layout_mode = 0
 offset_right = 476.0
 offset_bottom = 652.0
+mouse_filter = 2
 texture = ExtResource("2_ee4bf")
-
-[node name="OrderLabel" type="Label" parent="." unique_id=843456971]
-layout_mode = 0
-offset_left = 81.0
-offset_top = 52.0
-offset_right = 376.0
-offset_bottom = 80.0
-text = "Order: "
 
 [node name="PizzaCrust" type="ColorRect" parent="." unique_id=1231084738]
 clip_children = 2
@@ -36,14 +33,24 @@ offset_left = 133.0
 offset_top = 118.0
 offset_right = 339.0
 offset_bottom = 324.0
+mouse_filter = 1
 color = Color(1, 0.8, 0.5568628, 1)
 script = ExtResource("2_62e2m")
+current_tool = 1
 
 [node name="SauceLayer" type="Node2D" parent="PizzaCrust" unique_id=596697920]
 
 [node name="ToppingsLayer" type="Node2D" parent="PizzaCrust" unique_id=302799304]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2053605404]
+
+[node name="OrderLabel" type="Label" parent="CanvasLayer" unique_id=843456971]
+unique_name_in_owner = true
+offset_left = 81.0
+offset_top = 52.0
+offset_right = 376.0
+offset_bottom = 80.0
+text = "Order: "
 
 [node name="ServeButton" type="Button" parent="CanvasLayer" unique_id=1220970813]
 offset_left = 202.0
@@ -59,6 +66,9 @@ offset_right = 537.0
 offset_bottom = 606.0
 script = ExtResource("3_qtu10")
 pizza = NodePath("../../PizzaCrust")
+cheese_tex = ExtResource("5_iy58a")
+pepperoni_tex = ExtResource("6_iy58a")
+mushroom_tex = ExtResource("7_6a6wx")
 
 [node name="SauceButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=661008909]
 layout_mode = 2

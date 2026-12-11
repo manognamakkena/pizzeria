@@ -10,6 +10,3 @@ func _ready() -> void:
 	$CheeseButton.pressed.connect(func(): pizza.select_topping(cheese_tex))
 	$PepperoniButton.pressed.connect(func(): pizza.select_topping(pepperoni_tex))
 	$MushroomButton.pressed.connect(func(): pizza.select_topping(mushroom_tex))
-
-func _process(delta: float) -> void:
-	pass

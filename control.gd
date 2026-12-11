@@ -2,6 +2,7 @@ extends Control
 
 var all_toppings = ["pepperoni","mushrooms","olives","peppers"]
 var has_pepperoni = false
+var has_sauce = false
 var has_cheese = false
 var has_mushrooms = false
 var has_olives = false
@@ -24,7 +25,7 @@ func pick_new_order():
 	for item in dupe.slice(0,amount):
 		target_order.append(item)
 	
-	$OrderLabel.text = "Order: " + ",".join(target_order)
+	%OrderLabel.text = "Order: " + ",".join(target_order)
 	 
 func add_topping(topping: String) -> void:
 	current_pizza.append(topping)
@@ -53,18 +54,20 @@ func _on_serve_button_pressed() -> void:
 
 func update_visual(topping: String)-> void:
 	match topping:
+		"sauce" : has_sauce = true
 		"cheese" : has_cheese = true
-		"pepperoni" : has_cheese = true
+		"pepperoni" : has_pepperoni = true
 		"mushrooms" : has_mushrooms = true
-		"olives" : has_mushrooms = true
+		"olives" : has_olives = true
 		"peppers" : has_peppers = true
 
 func reset() -> void:
-	$PizzaCrust.has_cheese = false
-	$PizzaCrust.has_pepperoni = false
-	$PizzaCrust.has_mushrooms = false
-	$PizzaCrust.has_olives = false
-	$PizzaCrust.has_peppers = false
+	has_sauce = false
+	has_cheese = false
+	has_pepperoni = false
+	has_mushrooms = false
+	has_olives = false
+	has_peppers = false
 
 func check_order(target: Array, current:Array) -> bool:
 	var sorted_target:= target.duplicate()
@@ -88,5 +91,6 @@ func check_order(target: Array, current:Array) -> bool:
 	else:
 		return false
 	
-	$OrderLabel.text = _feedback
+	%OrderLabel.text = _feedback
 	return true
+	
