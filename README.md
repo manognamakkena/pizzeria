@@ -1,4 +1,4 @@
-#Pizzeria
+#Pizzeria#
 _my first ever game in godot_
 
 I just really wanted to make a game is pixelated and gives off "cute and whimsy". It is very badly designed right now. I plan on making major updates to the game in the near future. I used love cooking games as a kid. I js made one now!!!
@@ -10,4 +10,4 @@ The pizza in the logo is from [here](https://pixabay.com/vectors/pizza-food-clip
 All other sprites were designed in [Pixilart](https://www.pixilart.com/) I had so much fun designing pixel sprites.
 
 #To run locally
-Find the playables folder and download the .zip file. Run the executable(.exe) that is compatible with you device. 
+Download the zip file from [itch.io](https://manu009.itch.io/pizzeria). Run the executable(.exe) that is compatible with your device. 
