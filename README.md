@@ -1,4 +1,4 @@
-#Pizzeria#
+# Pizzeria
 _my first ever game in godot_
 
 I just really wanted to make a game is pixelated and gives off "cute and whimsy". It is very badly designed right now. I plan on making major updates to the game in the near future. I used love cooking games as a kid. I js made one now!!!
