@@ -11,6 +11,7 @@ enum ToolMode{SAUCE, TOPPING}
 
 #topping
 @export var topping_texture: Texture2D
+var current_topping_name: String = ""
 @export var topping_drag_spacing: float = 80.0
 @export var random_rotation: bool = true
 
@@ -33,6 +34,7 @@ func _start_action(local_pos: Vector2) -> void:
 	if current_tool==ToolMode.SAUCE:
 		active_stroke = Line2D.new()
 		active_stroke.default_color = sauce_color
+		active_stroke.set_meta("topping_name", "sauce")
 		active_stroke.width = sauce_width
 		active_stroke.begin_cap_mode = Line2D.LINE_CAP_ROUND
 		active_stroke.end_cap_mode = Line2D.LINE_CAP_ROUND
@@ -62,17 +64,50 @@ func _spawn_topping(local_pos: Vector2) -> void:
 	var topping: =Sprite2D.new()
 	topping.texture = topping_texture
 	topping.position = local_pos
+	topping.set_meta("topping_name", current_topping_name)
 	if random_rotation:
 		topping.rotation = randf() * TAU
 	toppings_layer.add_child(topping)
 	
-func select_sauce(new_color: Color=sauce_color) -> void:
+func select_sauce(new_color: Color=sauce_color) -> bool:
 	current_tool = ToolMode.SAUCE
 	sauce_color = new_color
+	return true
 
-func select_topping(new_texture: Texture2D) -> void:
+func select_topping(new_texture: Texture2D, topping_name: String = "") -> bool:
+	if new_texture == null:
+		return false
 	current_tool = ToolMode.TOPPING
 	topping_texture = new_texture
+	current_topping_name = topping_name
+	return true
+
+func get_placed_toppings() -> Array:
+	var placed: Array = []
+
+	for stroke in sauce_layer.get_children():
+		if stroke is Line2D and stroke.get_point_count() > 0:
+			if "sauce" not in placed:
+				placed.append("sauce")
+
+	for topping in toppings_layer.get_children():
+		if topping is Sprite2D and topping.has_meta("topping_name"):
+			var topping_name: String = topping.get_meta("topping_name")
+			if not topping_name.is_empty() and topping_name not in placed:
+				placed.append(topping_name)
+
+	return placed
+
+func reset_pizza() -> void:
+	active_stroke = null
+	last_topping_pos = Vector2.ZERO
+	current_topping_name = ""
+	topping_texture = null
+	current_tool = ToolMode.SAUCE
+	for child in sauce_layer.get_children():
+		child.queue_free()
+	for child in toppings_layer.get_children():
+		child.queue_free()
 	
 var show_sauce = false
 var show_cheese = false
