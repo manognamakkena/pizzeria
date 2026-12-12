@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d1jltj0dmc2uk" path="res://control.gd" id="1_0fbet"]
 [ext_resource type="Script" uid="uid://c6rw5yexnuu28" path="res://pizza_crust.gd" id="2_62e2m"]
 [ext_resource type="Texture2D" uid="uid://c04daamlcp1d" path="res://assets/bg.png" id="2_ee4bf"]
+[ext_resource type="Texture2D" uid="uid://c06d26a54cr3c" path="res://assets/crust.png" id="3_bijwq"]
 [ext_resource type="Script" uid="uid://segv453614ie" path="res://h_box_container.gd" id="3_qtu10"]
 [ext_resource type="Texture2D" uid="uid://c4jcgmf313kbs" path="res://assets/cheese_tex.png" id="5_6a6wx"]
 [ext_resource type="Texture2D" uid="uid://b6sora4q67uih" path="res://assets/pepperoni_tex.png" id="6_sky72"]
@@ -28,16 +29,15 @@ offset_bottom = 652.0
 mouse_filter = 2
 texture = ExtResource("2_ee4bf")
 
-[node name="PizzaCrust" type="ColorRect" parent="." unique_id=1231084738]
+[node name="PizzaCrust" type="TextureRect" parent="." unique_id=1040155988]
 unique_name_in_owner = true
 clip_children = 2
 layout_mode = 0
-offset_left = 60.0
-offset_top = 169.0
-offset_right = 415.0
-offset_bottom = 360.0
-mouse_filter = 1
-color = Color(1, 0.8, 0.5568628, 1)
+offset_left = 27.0
+offset_top = 145.0
+offset_right = 444.37604
+offset_bottom = 370.0
+texture = ExtResource("3_bijwq")
 script = ExtResource("2_62e2m")
 current_tool = 1
 
@@ -53,6 +53,7 @@ offset_left = 101.0
 offset_top = 37.0
 offset_right = 195.0
 offset_bottom = 155.0
+theme_override_font_sizes/font_size = 20
 text = "Order: 
 
 
@@ -64,7 +65,7 @@ offset_left = 256.0
 offset_top = 37.0
 offset_right = 350.0
 offset_bottom = 155.0
-text = "Feedback:"
+theme_override_font_sizes/font_size = 20
 
 [node name="ServeButton" type="Button" parent="CanvasLayer" unique_id=1220970813]
 offset_left = 194.0
@@ -116,7 +117,6 @@ text = "Pepper"
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/SauceButton" to="." method="_on_sauce_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/CheeseButton" to="." method="_on_cheese_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/PepperoniButton" to="." method="_on_pepperoni_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/HBoxContainer/PepperoniButton" to="PizzaCrust" method="_on_pepperoni_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/MushroomButton" to="." method="_on_mushroom_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/OliveButton" to="." method="_on_olive_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/PepperButton" to="." method="_on_pepper_button_pressed"]

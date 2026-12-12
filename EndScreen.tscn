@@ -29,10 +29,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 59.0
-offset_top = 223.0
-offset_right = -58.0
-offset_bottom = -232.982
+offset_left = 26.0
+offset_top = 146.0
+offset_right = -91.0
+offset_bottom = -309.982
 
 [node name="RestartButton" type="TextureButton" parent="." unique_id=1000222229]
 layout_mode = 0

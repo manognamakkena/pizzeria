@@ -1,6 +1,6 @@
 extends HBoxContainer
 
-@export var pizza: ColorRect
+@export var pizza: TextureRect
 @export var cheese_tex: Texture2D
 @export var pepperoni_tex: Texture2D
 @export var mushroom_tex: Texture2D

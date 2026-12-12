@@ -76,19 +76,14 @@ func check_order(target: Array, current:Array) -> bool:
 		if item not in current:
 			missing.append(item)
 	
-	var extra = []
-	for item in current:
-		if item not in target:
-			extra.append(item)
-	
 	if missing.is_empty():
 		return true
 
 	var messages = []
 	if not missing.is_empty():
-		messages.append("Missing: "+", ".join(missing))
+		messages.append("\nMissing: "+", ".join(missing))
 	
-	%Feedback.text = " | ".join(messages)
+	%Feedback.text += "\n".join(messages)
 	return false
 
 func end_screen(order_complete):
@@ -96,7 +91,7 @@ func end_screen(order_complete):
 		await capture_pizza_area()
 		get_tree().change_scene_to_file("res://EndScreen.tscn")
 
-@onready var pizza_crust: ColorRect = %PizzaCrust
+@onready var pizza_crust: TextureRect = %PizzaCrust
 func capture_pizza_area():
 	await RenderingServer.frame_post_draw
 	var full_img: Image = get_viewport().get_texture().get_image()

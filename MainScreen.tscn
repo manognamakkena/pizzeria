@@ -36,10 +36,13 @@ offset_bottom = 646.0
 
 [node name="Label" type="Label" parent="." unique_id=18776519]
 layout_mode = 0
-offset_left = 150.0
-offset_top = 521.0
-offset_right = 345.0
-offset_bottom = 571.0
+offset_left = 39.0
+offset_top = 512.0
+offset_right = 443.0
+offset_bottom = 539.0
+theme_override_colors/font_color = Color(0.9142313, 0.73387027, 0.542486, 1)
+theme_override_font_sizes/font_size = 30
 text = "Press anywhere to start"
+uppercase = true
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
